@@ -1,4 +1,4 @@
-# 工程3（style-lint）直した後：2026-11-21T12:39Z（使用量ガードで停止した時点の原稿）
+# 工程3（style-lint）直した後：2026-11-22T12:37Z（仕上げ後の原稿）
 # python3 -I -B 05_operations/tools/style-lint/lint.py 03_content/articles/107-gas-invoice-overview.md
 == 03_content/articles/107-gas-invoice-overview.md
    対象：L14〜200（除外：メタ情報 L1〜12、コードブロック 4か所、HTMLコメント 1か所、末尾の定型文 L202〜207）
@@ -8,7 +8,7 @@
    warn の内訳：なし
    info の内訳：hedge-kotoga-arimasu 1、many-commas 1
 -- 計測値
-   本文の字数：2,391字（空白・見出しや箇条書きの記号・太字の記号・URLを除く）
+   本文の字数：2,396字（空白・見出しや箇条書きの記号・太字の記号・URLを除く）
    丸かっこ：5個 ＝ 2.1 / 1,000字（除外：曜日 0・関数の引数 1。目安 S5：4以下）
    見出しの丸かっこ：0（S10：2まで）
    80字超の文：0（URLは数えない。S9）
