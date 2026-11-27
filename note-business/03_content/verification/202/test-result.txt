@@ -1,5 +1,6 @@
 # 記事202 GAS請求書パック ロジック検証の実行結果
-# 実行日時: 2026-11-09 14:53 JST / Node.js v22.23.4 / Python 3.13.18 / 対象: Code.gs v1.1（394行）・PdfA4.gs（任意の差し替え版）
+# 実行日時: 2026-11-27 21:37 JST / Node.js v22.23.4 / Python 3.13.18 / 対象: Code.gs v1.2（396行）・PdfA4.gs（任意の差し替え版）
+# v1.2 の変更（2026-11-27）: 対象月が空欄・読めない形の明細行を、知らせずに外すのをやめ、行番号つきで止める（テスト31を追加）。v1.1 からの差分は aggregateInvoices_ の1行→3行だけ
 # コマンド1: TZ=Asia/Tokyo node --test code.test.js（Googleのサービスは 05_operations/tools/gas-mock のモック）
 
 ok 1 - 01 メニュー：開くと「請求書」メニューに3つの項目が出て、呼び出す関数がある
@@ -32,14 +33,15 @@ ok 27 - 27 支払期限が発行日より前なら止める（月の書き換え
 ok 28 - 28 既定の本文：部署が空欄の取引先でも、行の先頭に空白が入らない
 ok 29 - 29 （任意）A4に指定する版の savePdf_ に置き換えても、PDF・下書き・送付記録は同じように作る。書き出しの失敗は「エラー」で止める
 ok 30 - 30 実機確認（任意）の30社データ（sample30-*.csv、対象月2026-12）：作成する件数と合計が手順書の期待値と一致する
-# tests 30
+ok 31 - 31 対象月が空欄・読めない形の明細行：行番号つきで知らせ、何も作らない（入れ忘れた行を黙って外さない）
+# tests 31
 # suites 0
-# pass 30
+# pass 31
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 300.773864
+# duration_ms 318.000048
 
 # コマンド2: python3 -I -B crosscheck.py（テスト04が保存した dataset.json を Decimal で別に計算し、gas-output.json と照合）
 対象月 2026-11 の明細: 100行 / 取引先: 28社（マスタ 30社）
@@ -48,7 +50,7 @@ ok 30 - 30 実機確認（任意）の30社データ（sample30-*.csv、対象�
 切り上げ: 28/28社が一致（請求額の合計 3,654,676円）
 結果: すべて一致
 
-# コマンド3: cd prompts && TZ=Asia/Tokyo node --test verify-prompts.test.js（改造の依頼文3本。詳細は prompts/verify-result.txt）
+# コマンド3: cd prompts && TZ=Asia/Tokyo node --test verify-prompts.test.js（改造の依頼文3本。詳細は prompts/verify-result.txt。v1.2 のコードに当てはめて再実行）
 ok 1 - 依頼文1（列）：請求明細の「注文番号」を請求書の明細に表示できる。合計・テストモード・二重作成の防止は変わらない
 ok 2 - 依頼文2（CC）：本番だけCCを付けてメモに残し、テストモードではCCを付けない。再実行で増えない
 ok 3 - 依頼文3（文面）：取引先ごとの「ひとこと」を本文に差し込み、空欄なら何も入れない。件名には使えない
@@ -63,4 +65,4 @@ ok 2 - 範囲と配列の大きさが違うとエラーになる（GASと同じ�
 # pass 2
 # fail 0
 
-# 完成イメージ: TZ=Asia/Tokyo node render_sample.js → 03_content/images/202-sample-invoice.png・sample-draft.txt（テストと同じデータの出力から作成）
+# 完成イメージ: TZ=Asia/Tokyo node render_sample.js → 03_content/images/202-sample-invoice.png・sample-draft.txt（テストと同じデータの出力から作成。v1.2 の変更は明細の検査だけで出力に影響しないため、作り直していない）

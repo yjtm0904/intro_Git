@@ -1,5 +1,5 @@
 /**
- * 請求書PDF・メール下書き作成スクリプト v1.1（2026-11-08）事務の型紙「GAS請求書パック」
+ * 請求書PDF・メール下書き作成スクリプト v1.2（2026-11-27）事務の型紙「GAS請求書パック」
  * 流れ：請求明細を取引先ごと・税率ごとに集計 → 請求書PDFをドライブに保存 → メールの下書き → 送付記録
  * 安全のための既定：テストモード ON・下書き。同じ月・同じ取引先の請求書は二度作らない。
  */
@@ -62,7 +62,9 @@ function aggregateInvoices_(s) {
     clients[c.code] = c;
   });
   readTable_(SHEET.details, ['対象月', '取引日', '取引先コード', '品目', '数量', '単価', '税率']).forEach(r => {
-    if (toMonth_(r['対象月']) !== s.month) return;            // 対象月の明細だけを使う
+    const m = toMonth_(r['対象月']);
+    if (!m) return e.push('請求明細 ' + r.row + '行目：対象月が空欄か、読めない形です（例：2026-11）');
+    if (m !== s.month) return;            // 対象月の明細だけを使う
     const code = String(r['取引先コード']).trim(), qty = r['数量'], price = r['単価'];
     const line = { date: toDate_(r['取引日']), item: String(r['品目']).trim(), qty: qty, price: price, rate: toRate_(r['税率']), amount: Math.round(qty * price * 1e6) / 1e6 };
     const bad = [];

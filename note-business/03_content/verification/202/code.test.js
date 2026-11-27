@@ -557,3 +557,26 @@ test('30 実機確認（任意）の30社データ（sample30-*.csv、対象月2
   env.ctx.createInvoices();
   assert.match(lastAlert(env).prompt, /下書き済み：27件\nメール未登録：1件/);
 });
+
+test('31 対象月が空欄・読めない形の明細行：行番号つきで知らせ、何も作らない（入れ忘れた行を黙って外さない）', () => {
+  const data = makeData();
+  data.details[3][0] = '';                     // 対象月の入れ忘れ（4行目。ほかの列は入力済み）
+  data.details[6][0] = '2026/11/30';           // 対象月に日付の文字（7行目）
+  data.details.push(['', '', '', '', '', '', '', '', '', '']); // 何も入っていない行は、これまでどおり読み飛ばす
+  const env = setup({ data });
+  env.ctx.previewInvoices();
+  let msg = lastAlert(env).prompt;
+  assert.match(msg, /請求明細 4行目：対象月が空欄か、読めない形です（例：2026-11）/);
+  assert.match(msg, /請求明細 7行目：対象月が空欄か、読めない形です/);
+  assert.doesNotMatch(msg, /作成する：/);
+  env.ctx.createInvoices();
+  msg = lastAlert(env).prompt;
+  assert.match(msg, /請求明細 4行目：対象月が空欄か、読めない形です/);
+  assert.equal(env.created.length + env.DriveApp.files.length + env.GmailApp.drafts.length, 0);
+  // 2行とも対象月を入れ直すと、前月の明細（2026-10）は外したまま、これまでどおり28件を作る
+  const sh = env.sheet('請求明細');
+  sh.getRange(4, 1).setValue('2026-11'); sh.getRange(7, 1).setValue('2026-11');
+  const agg = env.ctx.aggregateInvoices_(env.ctx.loadSettings_());
+  assert.equal(agg.invoices.length, 28);
+  assert.equal(agg.invoices.reduce((n, i) => n + i.lines.length, 0), 100);
+});

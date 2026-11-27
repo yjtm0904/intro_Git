@@ -1,7 +1,7 @@
 # 記事202 実機確認の手順書（オーナー用・約30分＋任意の確認）
 
-対象：`03_content/verification/202/Code.gs`（v1.1、394行）・`PdfA4.gs`（A4に指定する差し替え版）／記事 `03_content/articles/202-gas-invoice-pdf-email-pack.md`
-目的：Node.jsのテスト（`test-result.txt`、30件すべて成功）では確かめられない点を、Googleの実際の環境で確かめる。
+対象：`03_content/verification/202/Code.gs`（v1.2、396行）・`PdfA4.gs`（A4に指定する差し替え版）／記事 `03_content/articles/202-gas-invoice-pdf-email-pack.md`
+目的：Node.jsのテスト（`test-result.txt`、31件すべて成功）では確かめられない点を、Googleの実際の環境で確かめる。
 確かめる点：承認の画面の権限（全文）／PDFの見た目と用紙／3つのPDFの中身と取引先の一致／Gmailの下書き／送付記録／再実行で重複しないこと／一時ファイルが残らないこと／かかった時間。
 結果は `owner-check.md` の順に原稿へ反映する。
 
